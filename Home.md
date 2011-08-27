@@ -1,1 +1,46 @@
-Welcome to the Ensure.That wiki!
+_Ensure.That_ is a simple guard clause project written in C#.
+
+## Install using NuGet
+It is distributed using NuGet. Either you use [the library version](http://nuget.org/List/Packages/Ensure.That) or the [source distribution version](http://nuget.org/List/Packages/Ensure.That.Source). The source distribution is convenient if you have a "Common" lib that could hold this type of functionality.
+
+## What or why?
+Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw ArgumentException and provide informative messages for you.
+
+## Examples
+### Without parametername
+Will throw ArgumentNullException or ArgumentException without ParameterName.
+
+```c#
+public void MyMethod(string myString, int myInt, Guid myGuid)
+{
+    Ensure.That(myString).IsNotNullOrEmpty();
+    Ensure.That(myInt).IsInRange(10, 20);
+    Ensure.That(myGuid).IsNotEmpty();
+}
+```
+
+### Using Lambdas
+**Note**, that since the value also is extracted via the Lambda there's a compile of it, hence the other overloads or more performant.
+
+```c#
+public void MyMethod(string myString, int myInt, Guid myGuid)
+{
+    Ensure.That(() => myString).IsNotNullOrEmpty();
+    Ensure.That(() => myInt).IsInRange(10, 20);
+    Ensure.That(() => myGuid).IsNotEmpty();
+}
+```
+
+### Providing parameter name explicitly.
+Will work as the first example with the difference of including the parameter name in the exception's _ParameterName _property.
+
+```c#
+public void MyMethod(string myString, int myInt, Guid myGuid)
+{
+    Ensure.That(myString, "myString").IsNotNullOrEmpty();
+    Ensure.That(myInt, "myInt").IsInRange(10, 20);
+    Ensure.That(myGuid, "myGuid").IsNotEmpty();
+}
+```
+
+//Daniel
