@@ -42,5 +42,3 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
     Ensure.That(myGuid, "myGuid").IsNotEmpty();
 }
 ```
-
-//Daniel
