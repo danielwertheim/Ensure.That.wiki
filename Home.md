@@ -3,6 +3,9 @@ _Ensure.That_ is a simple guard clause project written in C#.
 ## Install using NuGet
 It is distributed using NuGet. Either you use [the library version](http://nuget.org/List/Packages/Ensure.That) or the [source distribution version](http://nuget.org/List/Packages/Ensure.That.Source). The source distribution is convenient if you have a "Common" lib that could hold this type of functionality.
 
+### The Source distribution
+When installing the source distribution, you need to locate the `Resource file` under `EnsureThat\Resources`. Look at the properties and provide a value for `Custom tool namespace`. The value should be `EnsureThat.Resources`. After that, open the resx-file and select code generation `internal | public`.
+
 ## What or why?
 Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw ArgumentException and provide informative messages for you.
 
