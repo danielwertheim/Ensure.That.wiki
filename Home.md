@@ -10,7 +10,7 @@ When installing the source distribution, you need to locate the `Resource file` 
 Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw ArgumentException and provide informative messages for you.
 
 # Examples
-## Without parametername
+## Without parameter name
 Will throw `ArgumentNullException` or `ArgumentException` without `ParameterName`.
 
 ```c#
@@ -45,3 +45,13 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
     Ensure.That(() => myGuid).IsNotEmpty();
 }
 ```
+
+## Appending custom message
+You can from `v0.10.0` append some more custom exception info, using `WithCustomMessageOf`
+
+public void MyMethod(string myString, int myInt, Guid myGuid)
+{
+    Ensure.That(myString, "myString")
+        .WithCustomMessageOf(() => "Some more details")
+        .IsNotNullOrEmpty();
+}
