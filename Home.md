@@ -49,9 +49,11 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
 ## Appending custom message
 You can from `v0.10.0` append some more custom exception info, using `WithCustomMessageOf`
 
+```c#
 public void MyMethod(string myString, int myInt, Guid myGuid)
 {
     Ensure.That(myString, "myString")
         .WithCustomMessageOf(() => "Some more details")
         .IsNotNullOrEmpty();
 }
+```
