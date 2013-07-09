@@ -35,7 +35,9 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
 ```
 
 ## Using Lambdas
-**Note**, that since the value also is extracted via the Lambda there's a compile of it, hence the other overloads are more performant. _I wouldn't use this my self_ just to get rid of magic strings.
+This has been removed after `v0.10.1` but the code to support it as an extension method could be found here.
+
+**Note**, that since the value also is extracted via the Lambda there's a compile of it, hence the other overloads have better performance. _I wouldn't use this my self_ just to get rid of magic strings.
 
 ```c#
 public void MyMethod(string myString, int myInt, Guid myGuid)
