@@ -7,7 +7,7 @@ Ensure.That is distributed via NuGet. Either [as a portable library](http://nuge
 When installing the source distribution, you need to locate the `Resource file` under `EnsureThat\Resources`. Look at the properties and provide a value for `Custom tool namespace`. The value should be `EnsureThat.Resources`. After that, open the resx-file and select code generation `public`.
 
 # What or why?
-Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw ArgumentException and provide informative messages for you.
+Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw `ArgumentException` and provide informative messages for you.
 
 # Examples
 ## Without parameter name
