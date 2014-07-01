@@ -1,7 +1,7 @@
 _Ensure.That_ is a simple guard clause project written in C#.
 
 # Install using NuGet
-It is distributed using NuGet. Either you use [the library version](http://nuget.org/List/Packages/Ensure.That) or the [source distribution version](http://nuget.org/List/Packages/Ensure.That.Source). The source distribution is convenient if you have a "Common" lib that could hold this type of functionality.
+Ensure.That is distributed via NuGet. Either [as a portable library](http://nuget.org/packages/ensure.that) (`targetting .Net4+, Silverlight 4+, Windows Phone 7.5+, WindowsRT`) or as [an includable source package](http://nuget.org/packages/ensure.that.source). The source distribution is convenient if you have a "Common" lib that could hold this type of functionality.
 
 ## The Source distribution
 When installing the source distribution, you need to locate the `Resource file` under `EnsureThat\Resources`. Look at the properties and provide a value for `Custom tool namespace`. The value should be `EnsureThat.Resources`. After that, open the resx-file and select code generation `public`.
