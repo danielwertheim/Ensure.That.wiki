@@ -1,5 +1,7 @@
 After `v0.10.1` the support for passing lambda expressions for evaluation of parameters has been removed. This due to the fact that it has negative impact on performance. If you want it, you can easily add the code below as an extension method.
 
+**Alternative 1**
+
 ```csharp
 public static Param<T> That<T>(Expression<Func<T>> expression)
 {
@@ -11,6 +13,22 @@ public static Param<T> That<T>(Expression<Func<T>> expression)
 }
 ```
 
+**Alternative 2**
+Please see the pull request from Filip Ekberg: https://github.com/fekberg/Ensure.That/commit/aee92d77fbc07734331e58dddcca29ba626f03da
+
+```csharp
+public static Param<T> That<T>(Expression<Func<object, T>> expression, string name = Param.DefaultName)
+{
+     if (name == Param.DefaultName) {
+         var memberExpressionBody = (MemberExpression)expression.Body;
+         name = memberExpressionBody.Member.Name;
+     }
+ 
+     return new Param<T>(name, expression.Compile().Invoke(null));
+}
+```
+
+## Utils for Alternative 1 ##
 Some util methods for working with the expression.
 
 ```csharp
