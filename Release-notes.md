@@ -1,6 +1,13 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.0.0 - 2015-08-22
+API is fully backwards compatible. The reason for major bump of version is that the NuGet now caries two different assemblies that target different frameworks. Both are portable class libraries.
+
+`EnsureThat.vDinasour.dll` is the `v2.0.0` one, that targets .Net4.0+, WinRT, WinPhone, Silverlight and other old stuff.
+
+`EnsureThat.vNext.dll` is the new one, that targets .Net4.6+, Win10, AspNetCore5.
+
 ## v2.0.0 - 2014-07-02
 - [Fix]: Now using JetBrains annotation for `NoEnumeration` to get rid of warning about possible multiple enumeration of enumerable.
 - [Change/New]: Now supporting e.g. `uint`by changing to having most compares are now against `IComparable<T> where T:struct` as mentioned here: https://github.com/danielwertheim/Ensure.That/issues/8
