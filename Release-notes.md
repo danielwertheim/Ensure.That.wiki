@@ -10,9 +10,17 @@ API is fully backwards compatible. The reason for major bump of version is that 
 New features:
 Determine custom exceptions to be thrown, instead of default `ArgumentException`, by using overload:
 
-`Ensure.That(null as object, ParamName).IsNotNull(throws => throws.InvalidOperationException));`
+```
+Ensure.That(value, ParamName)
+      .IsNotNull(throws => throws.InvalidOperationException));
+```
+
 or
-`Ensure.That(null as object, ParamName).IsNotNull(throws => throws.Custom(p => new Exception("Ooops"))));`
+
+````
+Ensure.That(value, ParamName)
+      .IsNotNull(throws => throws.Custom(p => new Exception("Ooops"))));
+```
 
 ## v2.0.0 - 2014-07-02
 - [Fix]: Now using JetBrains annotation for `NoEnumeration` to get rid of warning about possible multiple enumeration of enumerable.
