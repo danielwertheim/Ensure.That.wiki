@@ -47,6 +47,20 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
     Ensure.That(() => myGuid).IsNotEmpty();
 }
 ```
+## Throwing custom exceptions
+Since `v3.0.0` you can do:
+
+```
+Ensure.That(value, ParamName)
+      .IsNotNull(throws => throws.InvalidOperationException));
+```
+
+or
+
+````
+Ensure.That(value, ParamName)
+      .IsNotNull(throws => throws.Custom(p => new Exception("Ooops"))));
+```
 
 ## Appending custom message
 You can from `v0.10.0` append some more custom exception info, using `WithCustomMessageOf`
