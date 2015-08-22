@@ -4,9 +4,15 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v3.0.0 - 2015-08-22
 API is fully backwards compatible. The reason for major bump of version is that the NuGet now caries two different assemblies that target different frameworks. Both are portable class libraries.
 
-`EnsureThat.vDinasour.dll` is the `v2.0.0` one, that targets .Net4.0+, WinRT, WinPhone, Silverlight and other old stuff.
+- `EnsureThat.vDinasour.dll` is the `v2.0.0` one, that targets .Net4.0+, WinRT, WinPhone, Silverlight and other old stuff.
+- `EnsureThat.vNext.dll` is the new one, that targets .Net4.6+, Win10, AspNetCore5.
 
-`EnsureThat.vNext.dll` is the new one, that targets .Net4.6+, Win10, AspNetCore5.
+New features:
+Determine custom exceptions to be thrown, instead of default `ArgumentException`, by using overload:
+
+`Ensure.That(null as object, ParamName).IsNotNull(throws => throws.InvalidOperationException));`
+or
+`Ensure.That(null as object, ParamName).IsNotNull(throws => throws.Custom(p => new Exception("Ooops"))));`
 
 ## v2.0.0 - 2014-07-02
 - [Fix]: Now using JetBrains annotation for `NoEnumeration` to get rid of warning about possible multiple enumeration of enumerable.
