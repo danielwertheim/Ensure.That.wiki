@@ -1,6 +1,15 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.1.0 - 2015-08-30
+
+**[New]:** Support for lambdas, [read more](https://github.com/danielwertheim/Ensure.That/wiki#using-lambdas)
+```c#
+Ensure.That(() => person.Name).IsNotNullOrEmptt();
+```
+
+**[Fix]:** Resolve now works correctly for .Net4.6 projects.
+
 ## v3.0.0 - 2015-08-22
 API is fully backwards compatible. The reason for major bump of version is that the NuGet now caries two different assemblies that target different frameworks. Both are portable class libraries.
 
