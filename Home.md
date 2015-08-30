@@ -35,16 +35,19 @@ public void MyMethod(string myString, int myInt, Guid myGuid)
 ```
 
 ## Using Lambdas
-This has been removed after `v0.10.1` but the code to support it as [an extension method could be found here](wiki/support-for-lambda-expressions).
-
-**Note**, that since the value also is extracted via the Lambda there's a compile of it, hence the other overloads have better performance. _I wouldn't use this my self_ just to get rid of magic strings.
+**Note**, if using an overload that uses the expression to extract a value, there's a compile of it, hence the other overloads have better performance. _I wouldn't use this my self_ just to get rid of magic strings.
 
 ```c#
-public void MyMethod(string myString, int myInt, Guid myGuid)
+public void MyMethod(Person person)
 {
-    Ensure.That(() => myString).IsNotNullOrEmpty();
-    Ensure.That(() => myInt).IsInRange(10, 20);
-    Ensure.That(() => myGuid).IsNotEmpty();
+    //Makes a compile of the lambda to get the value. Also extracts the param name "person.Name" from the expression.
+    Ensure.That(() => person.Name).IsNotNullOrWhiteSpace();
+
+    //Makes a compile of the lambda to get the value. Does NOT extract the param name "person.Name" from the expression.
+    Ensure.That(() => person.Name, "The name param").IsNotNullOrWhiteSpace();
+
+    //Does NOT make a compile of the lambda. Only parses the expression to get the param name "person.Name" from the expression.
+    Ensure.That(person.Name, () => person.Name).IsNotNullOrWhiteSpace();
 }
 ```
 ## Throwing custom exceptions
