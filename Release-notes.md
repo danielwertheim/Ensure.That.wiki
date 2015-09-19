@@ -3,6 +3,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 ## v3.1.1 - 2015-09-19
 **[Fix]:** Issue #18 - now resolves correctly in `.net4.5|4.5.1|4.5.2`
+
 **[Fix]:** Source package now marked as development dependency.
 
 ## v3.1.0 - 2015-08-30
