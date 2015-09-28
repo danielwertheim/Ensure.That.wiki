@@ -1,6 +1,11 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.2.0 - 2015-09-28
+**[New]:** `Ensure.That(dictionary).ContainsKey("foo");`
+
+**[New]:** `Ensure.That(array|list|collection).Any(i => i == x);`
+
 ## v3.1.1 - 2015-09-19
 **[Fix]:** Issue #18 - now resolves correctly in `.net4.5|4.5.1|4.5.2`
 
