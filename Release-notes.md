@@ -15,7 +15,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 **[New]:** Support for lambdas, [read more](https://github.com/danielwertheim/Ensure.That/wiki#using-lambdas)
 ```c#
-Ensure.That(() => person.Name).IsNotNullOrEmptt();
+Ensure.That(() => person.Name).IsNotNullOrEmpty();
 ```
 
 **[Fix]:** Resolve now works correctly for .Net4.6 projects.
