@@ -8,7 +8,7 @@ Are you missing a feature or just want to help out? To maximize the chances of g
 
 **3)** **No NuGet packages are checked in**. If you are using the latest version of NuGet (v2.7.1+) **you should be able to just build and the packages will be restored**.
 
-**4)** Tests (both unit tests and integration tests) are written using `xUnit` with `Fluent Assertions` for assertions.
+**4)** Tests are written using `xUnit` with `Fluent Assertions` for assertions.
 
 ## Work, work, work...
 * Please, try to keep your changes small and focused. Small commits are preferred.
