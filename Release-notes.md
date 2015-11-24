@@ -2,7 +2,7 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v4.0.0 - 2015-11-24
-No API change. The `dll` for pre-vNext has been renamed from `EnsureThat.vDinasour.dll` to `EnsureThat.dll`
+**No API change**. The `dll` for pre-vNext has been renamed from `EnsureThat.vDinasour.dll` to `EnsureThat.dll`
 
 ## v3.3.0 - 2015-11-10
 **[New]:** `Ensure.Off();` - Lets you turn off the validation.
