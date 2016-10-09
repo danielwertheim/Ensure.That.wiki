@@ -1,78 +1,77 @@
-_Ensure.That_ is a simple guard clause project written in C#.
+# Support for lambda expressions
+After `v0.10.1` the support for passing lambda expressions for evaluation of parameters has been removed. This due to the fact that it has negative impact on performance. If you want it, you can easily add the code below as an extension method.
 
-# Install using NuGet
-Ensure.That is distributed via NuGet. Either [as a portable library](http://nuget.org/packages/ensure.that) (`for .Net4+, Silverlight, Windows Phone, WinRT`) or as [an includable source package](http://nuget.org/packages/ensure.that.source). The source distribution is convenient if you have a "Common" lib that could hold this type of functionality.
+**Alternative 1**
 
-## The Source distribution
-When installing the source distribution, you need to locate the `Resource file` under `EnsureThat\Resources`. Look at the properties and provide a value for `Custom tool namespace`. The value should be `EnsureThat.Resources`. After that, open the resx-file and select code generation `public`.
-
-# What or why?
-Well, it will give you a somewhat readable interface usable for validating incoming arguments. It will throw `ArgumentException` and provide informative messages for you.
-
-# Examples
-## Without parameter name
-Will throw `ArgumentNullException` or `ArgumentException` without `ParameterName`.
-
-```c#
-public void MyMethod(string myString, int myInt, Guid myGuid)
+```csharp
+public static Param<T> That<T>(Expression<Func<T>> expression)
 {
-    Ensure.That(myString).IsNotNullOrEmpty();
-    Ensure.That(myInt).IsInRange(10, 20);
-    Ensure.That(myGuid).IsNotEmpty();
+    var memberExpression = expression.GetRightMostMember();
+
+    return new Param<T>(
+        memberExpression.ToPath(),
+        expression.Compile().Invoke());
 }
 ```
 
-## Providing parameter name explicitly.
-Will work as the first example with the difference of including the parameter name in the exception's _ParameterName _property.
+**Alternative 2**
+Please see the pull request from Filip Ekberg: https://github.com/fekberg/Ensure.That/commit/aee92d77fbc07734331e58dddcca29ba626f03da
 
-```c#
-public void MyMethod(string myString, int myInt, Guid myGuid)
+```csharp
+public static Param<T> That<T>(Expression<Func<object, T>> expression, string name = Param.DefaultName)
 {
-    Ensure.That(myString, "myString").IsNotNullOrEmpty();
-    Ensure.That(myInt, "myInt").IsInRange(10, 20);
-    Ensure.That(myGuid, "myGuid").IsNotEmpty();
+     if (name == Param.DefaultName) {
+         var memberExpressionBody = (MemberExpression)expression.Body;
+         name = memberExpressionBody.Member.Name;
+     }
+ 
+     return new Param<T>(name, expression.Compile().Invoke(null));
 }
 ```
 
-## Using Lambdas
-**Note**, if using an overload that uses the expression to extract a value, there's a compile of it, hence the other overloads have better performance. _I wouldn't use this my self_ just to get rid of magic strings.
+## Utils for Alternative 1 ##
+Some util methods for working with the expression.
 
-```c#
-public void MyMethod(Person person)
+```csharp
+internal static class ExpressionExtensions
 {
-    //Makes a compile of the lambda to get the value. Also extracts the param name "person.Name" from the expression.
-    Ensure.That(() => person.Name).IsNotNullOrWhiteSpace();
+	internal static string ToPath(this MemberExpression e)
+	{
+		var path = "";
+		var parent = e.Expression as MemberExpression;
 
-    //Makes a compile of the lambda to get the value. Does NOT extract the param name "person.Name" from the expression.
-    Ensure.That(() => person.Name, "The name param").IsNotNullOrWhiteSpace();
+		if (parent != null)
+			path = parent.ToPath() + ".";
 
-    //Does NOT make a compile of the lambda. Only parses the expression to get the param name "person.Name" from the expression.
-    Ensure.That(person.Name, () => person.Name).IsNotNullOrWhiteSpace();
-}
-```
-## Throwing custom exceptions
-Since `v3.0.0` you can do:
+		return path + e.Member.Name;
+	}
 
-```
-Ensure.That(value, ParamName)
-      .IsNotNull(throws => throws.InvalidOperationException));
-```
+	internal static MemberExpression GetRightMostMember(this Expression e)
+	{
+		if (e is LambdaExpression)
+			return GetRightMostMember(((LambdaExpression)e).Body);
 
-or
+		if (e is MemberExpression)
+			return (MemberExpression)e;
 
-````
-Ensure.That(value, ParamName)
-      .IsNotNull(throws => throws.Custom(p => new Exception("Ooops"))));
-```
+		if (e is MethodCallExpression)
+		{
+			var callExpression = (MethodCallExpression)e;
 
-## Appending custom message
-You can from `v0.10.0` append some more custom exception info, using `WithCustomMessageOf`
+			if (callExpression.Object is MethodCallExpression || callExpression.Object is MemberExpression)
+				return GetRightMostMember(callExpression.Object);
 
-```c#
-public void MyMethod(string myString, int myInt, Guid myGuid)
-{
-    Ensure.That(myString, "myString")
-        .WithCustomMessageOf(() => "Some more details")
-        .IsNotNullOrEmpty();
+			var member = callExpression.Arguments.Count > 0 ? callExpression.Arguments[0] : callExpression.Object;
+			return GetRightMostMember(member);
+		}
+
+		if (e is UnaryExpression)
+		{
+			var unaryExpression = (UnaryExpression)e;
+			return GetRightMostMember(unaryExpression.Operand);
+		}
+
+		return null;
+	}
 }
 ```
